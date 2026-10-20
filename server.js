@@ -2,6 +2,8 @@ const express = require('express');
 const helmet = require('helmet');
 const path = require('path');
 
+const {testConnection, pool} = require('./src/config/database');
+
 const app = express();
 const port = process.env.PORT || 3000;
 
@@ -10,7 +12,7 @@ app.use(express.json());
 
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Ruta básica que responde en la raíz del sitio
+
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
@@ -18,7 +20,17 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Iniciar el servidor
-app.listen(port, () => {
-  console.log(`Servidor corriendo en http://localhost:${port}`);
-});
+
+async function startServer() {
+  try {
+    await testConnection();
+    app.listen(port, () => {
+      console.log(`Servidor corriendo en http://localhost:${port}`);
+    });
+  } catch (error) {
+    await pool.end();
+    process.exitCode = 1;
+  }
+}
+
+startServer();
