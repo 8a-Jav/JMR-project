@@ -4,20 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="/public/css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-    <div class="container">
-        <h1 class="h1">Aplicacion JMR</h1>
-        <p class="p">aaaaassssss</p>
-
-        <button class="btn" onclick="alert('aaaaaaaaaaaa')">Button</button>
-
-        <div class="card">
-            <h3>State</h3>
-            <p class="p">Nada</p>
+<body> 
+    <div class="login-container">
+        <div class="icon-box">
+            <svg viewBox="0 0 24 24">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"></path>
+            </svg>
         </div>
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">Enter your information to log in</p>
+
+        <form>
+            <div class="form-group">
+                <label for="name">Name</label>
+                <div class="input-wrapper">
+                    <input type="text" id="name" placeholder="Type your name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" placeholder="Type your password" required>
+                    <button type="button" class="password-toggle" aria-label="Show password">
+                    </button>
+                </div>
+            </div>
+
+            <button class="btn-submit" type="submit"> Loggin</button>
+        </form>
     </div>
 </body>
-<script src="/public/js/index.js"></script>
+<script src="/js/index.js"></script>
 </html>
