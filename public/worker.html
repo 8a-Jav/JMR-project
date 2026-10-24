@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worker panel</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+</head>
+<body data-required-role="worker">
+    <main class="dashboard-container">
+        <header class="dashboard-header">
+            <div>
+                <p class="eyebrow">TARIMA CONTROL</p>
+                <h1>Worker Panel</h1>
+                <p>Welcome to the system</p>
+            </div>
+            <span class="role-badge">Worker</span>
+        </header>
+
+        <section class="user-card" aria-labelledby="user-heading">
+            <div class="avatar" aria-hidden="true">A</div>
+            <div class="user-details">
+                <h2 id="user-heading"> Your session</h2>
+                <p><strong>Name</strong><span id="user-full-name">Loading..</span></p>
+                <p><strong>Username</strong><span id="user-username">Loading..</span></p>
+                <p><strong>Rol</strong><span id="user-role">Loading..</span></p>
+            </div>
+
+        </section>
+
+        <p id="dashboard-message" class="message" role="status" aria-live="polite" hidden></p>
+
+        <button id="logout-button" class="logout-button" type="button">Logout</button>
+    </main>
+</body>
+<script src="./js/dashboard.js" defer></script>
+</html>
