@@ -23,6 +23,15 @@ Content-Type: application/json
     "username": "Javier.Ochoa",
     "password": "V-chwazgNmcmdzVYqd6hl2WxP2tF1ONV"
 }
+### admins
+
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+    "username": "Jane.Doe.Admin",
+    "password": "passwordTest"
+}
 ###
 
 GET http://localhost:3000/api/admin/dashboard
@@ -34,9 +43,26 @@ Content-Type: application/json
 
 {
     "fullName": "Jane Doe Test",
-    "username": "Jane.Doe.Test",
+    "username": "Jane.Doe.Admin",
     "password": "passwordTest",
-    "role": "worker"
+    "role": "admin"
 }
 
+###
+GET http://localhost:3000/api/admin/users
 
+### 
+PATCH http://localhost:3000/api/admin/users/1/status
+Content-Type: application/json
+
+{
+    "isActive": false
+}
+
+### 
+PATCH http://localhost:3000/api/admin/users/2/status
+Content-Type: application/json
+
+{
+    "isActive": true
+}
