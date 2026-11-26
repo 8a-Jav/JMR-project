@@ -3,35 +3,188 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin panel</title>
+    <title>Admin Panel | Tarima Control</title>
     <link rel="stylesheet" href="./css/dashboard.css">
 </head>
+
 <body data-required-role="admin">
+
     <main class="dashboard-container">
+
+        <!-- Dashboard header -->
         <header class="dashboard-header">
             <div>
                 <p class="eyebrow">TARIMA CONTROL</p>
                 <h1>Administration Panel</h1>
-                <p>Welcome to the system</p>
+                <p>Manage your system and its users</p>
             </div>
+
             <span class="role-badge">Administrator</span>
         </header>
 
+        <!-- Current session -->
         <section class="user-card" aria-labelledby="user-heading">
             <div class="avatar" aria-hidden="true">A</div>
+
             <div class="user-details">
-                <h2 id="user-heading"> Your session</h2>
-                <p><strong>Name</strong><span id="user-full-name">Loading..</span></p>
-                <p><strong>Username</strong><span id="user-username">Loading..</span></p>
-                <p><strong>Rol</strong><span id="user-role">Loading..</span></p>
+                <h2 id="user-heading">Your session</h2>
+
+                <p>
+                    <strong>Name</strong>
+                    <span id="user-full-name">Loading...</span>
+                </p>
+
+                <p>
+                    <strong>Username</strong>
+                    <span id="user-username">Loading...</span>
+                </p>
+
+                <p>
+                    <strong>Role</strong>
+                    <span id="user-role">Loading...</span>
+                </p>
+            </div>
+        </section>
+
+        <p
+            id="dashboard-message"
+            class="message"
+            role="status"
+            aria-live="polite"
+            hidden>
+        </p>
+
+        <!-- User management -->
+        <section class="management-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">USER MANAGEMENT</p>
+                    <h2>Registered users</h2>
+                    <p>View and manage system accounts.</p>
+                </div>
+
+                <button
+                    id="refresh-users-button"
+                    type="button">
+                    Refresh
+                </button>
+            </div>
+
+            <!-- User list status -->
+            <p
+                id="users-message"
+                class="message"
+                role="status"
+                aria-live="polite">
+                Loading users...
+            </p>
+
+            <!-- User list -->
+            <div class="users-list-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="users-table-body">
+                        <!-- User rows will be generated with JavaScript -->
+                    </tbody>
+                </table>
             </div>
 
         </section>
 
-        <p id="dashboard-message" class="message" role="status" aria-live="polite" hidden></p>
+        <!-- Create user -->
+        <section class="management-section">
 
-        <button id="logout-button" class="logout-button" type="button">Logout</button>
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NEW ACCOUNT</p>
+                    <h2>Create user</h2>
+                    <p>Register a new administrator or worker.</p>
+                </div>
+            </div>
+
+            <form id="create-user-form">
+
+                <div class="form-group">
+                    <label for="full-name">Full name</label>
+                    <input
+                        type="text"
+                        id="full-name"
+                        name="fullName"
+                        maxlength="120"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        minlength="3"
+                        maxlength="60"
+                        pattern="[a-zA-Z0-9._-]+"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        minlength="8"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Account role</label>
+                    <select id="role" name="role" required>
+                        <option value="worker" selected>Worker</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+
+                <button
+                    id="create-user-button"
+                    type="submit">
+                    Create account
+                </button>
+
+            </form>
+
+            <p
+                id="create-user-message"
+                class="message"
+                role="status"
+                aria-live="polite">
+            </p>
+
+        </section>
+
+        <!-- Logout -->
+        <button
+            id="logout-button"
+            class="logout-button"
+            type="button">
+            Logout
+        </button>
+
     </main>
+
+    <script src="./js/dashboard.js" defer></script>
+    <script src="./js/admin.js" defer></script>
+
 </body>
-<script src="./js/dashboard.js" defer></script>
 </html>

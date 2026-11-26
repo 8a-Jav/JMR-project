@@ -7,6 +7,7 @@ const {testConnection, pool} = require('./src/config/database');
 const {sessionStore, sessionPool} = require('./src/config/sessionStore');
 const authRouthes = require('./src/routes/authRoutes');
 const adminRoutes = require('./src/routes/adminRoutes');
+const healthRoutes = require('./src/routes/healthRoutes');
 
 
 if(!process.env.SESSION_SECRET){
@@ -38,13 +39,8 @@ app.use(session({
 app.use(express.static(path.join(__dirname, 'public')));
 
 //Routes
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'ok',
-    message: 'Servidor funcionando correctamente'
-  });
-});
 
+app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRouthes);
 app.use('/api/admin', adminRoutes);
 

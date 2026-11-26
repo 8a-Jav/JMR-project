@@ -13,13 +13,13 @@ document.addEventListener('DOMContentLoaded', () =>{
 
     function redirectByRole(role){
         if (role=== 'admin'){
-            window.location.href('/admin.html');
+            window.location.replace('/admin.html');
         }
         else if(role==='worker'){
-            window.location.href('/worker.html');
+            window.location.replace('/worker.html');
         }
         else{
-            window.location.href('/')
+            window.location.replace('/')
         }
     }
 
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () =>{
 
         } catch (error) {
             console.error('Error loading session: ', error);
-            showMessage('Cannot prove session');
+            showMessage('Cannot verify session');
         }
     }
 
