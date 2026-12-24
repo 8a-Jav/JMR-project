@@ -1,370 +1,591 @@
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de Administración - Operaciones</title>
+    <title>Operations</title>
     <link rel="stylesheet" href="./css/dashboard.css">
 </head>
-<body>
+<body data-required-role="admin">
 
     <div class="app-shell">
         <!-- HEADER COMPARTIDO -->
         <header class="top-header">
             <div class="header-titles">
-                <div class="eyebrow">OPERACIONES</div>
-                <div class="brand-title">Panel de administración</div>
+                <div class="eyebrow">OPERATIONS</div>
+                <div class="brand-title">Administration Panel</div>
             </div>
             <div class="admin-badge">Admin</div>
+            <button id="logout-button" type="button" class="logout-button">Logout</button>
+ 
         </header>
+        <p id="dashboard-message" class="message" role="status" aria-live="polite" hidden></p>
 
+        
         <!-- ==========================================
-             01. PANTALLA: DASHBOARD / MY PROFILE
+            1. PANTALLA: DASHBOARD / MY PROFILE
         =========================================== -->
         <section id="screen-dashboard" class="screen active">
-            <h1 class="page-title">Dashboard</h1>
-            <p class="page-subtitle">Tu operación, en un solo lugar.</p>
 
-            <!-- Tarjeta Perfil -->
-            <div class="oatmeal-card">
-                <div class="card-eyebrow">MY PROFILE</div>
-                <h2 style="font-size: 1.5rem; margin-bottom: 0.25rem;">María García</h2>
-                <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">maria.garcia@planta.co</p>
+            <h2 class="page-title">Dashboard</h2>
+
+            <!-- Perfil -->
+            <div class="oatmeal-card user-card" aria-labelledby="user-heading">
+                <div class="flex-between" style="align-items: flex-start; gap: 1rem;">
+                    <div>
+                        <div class="card-eyebrow" id="user-heading">MY PROFILE</div>
+                        <h3 id="user-full-name"
+                            style="font-size: 1.5rem; margin-bottom: 0.25rem;">
+                            Loading...
+                        </h3>
+                        <p id="user-username"
+                        style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+                            Loading...
+                        </p>
+                    </div>
+                    <div class="avatar" aria-hidden="true">A</div>
+                </div>
+
                 <div class="flex-between">
-                    <span class="pill pill-green" style="background: var(--white);">Sesión activa</span>
-                    <span style="font-size: 0.85rem; font-weight: 600;">Administradora</span>
+                    <span class="pill pill-green" style="background: var(--white);">
+                        Sesión activa
+                    </span>
+                    <span id="user-role"
+                        class="role-badge"
+                        style="font-size: 0.85rem; font-weight: 600;">
+                        Loading...
+                    </span>
                 </div>
             </div>
 
             <!-- Indicadores -->
             <div class="kpi-grid">
+
                 <div class="kpi-card">
-                    <div class="kpi-num">24</div>
+                    <div class="kpi-num" id="kpi-active-users">--</div>
                     <div class="kpi-label">Usuarios activos</div>
                 </div>
+
                 <div class="kpi-card">
-                    <div class="kpi-num">1.248</div>
-                    <div class="kpi-label">Unidades hoy</div>
+                    <div class="kpi-num" id="kpi-units-today">--</div>
+                    <div class="kpi-label">Tarimas producidas hoy</div>
                 </div>
+
             </div>
 
-            <!-- Accesos rápidos conectados al Navigation Map -->
-            <h3 class="section-heading">Accesos rápidos</h3>
-            
-            <div class="white-card quick-link" onclick="navigateTo('screen-users')">
-                <div class="quick-link-left">
-                    <span class="quick-num">01</span>
-                    <div class="quick-info">
-                        <h4>User Management</h4>
-                        <p>Consultar y administrar usuarios</p>
+            <!-- Registro de producción -->
+            <h3 class="section-heading">Registrar producción</h3>
+
+            <div class="oatmeal-card create-user-card">
+
+                <form id="dashboard-production-form">
+
+                    <div class="form-group">
+                        <label class="form-label">Tipo de tarima</label>
+                        <select
+                            id="dashboard-pallet-type"
+                            class="form-input"
+                            name="palletTypeId"
+                            required>
+                            <option value="">Cargando tipos de tarima...</option>
+                        </select>
                     </div>
-                </div>
-                <span class="arrow-icon">→</span>
-            </div>
 
-            <div class="white-card quick-link" onclick="navigateTo('screen-inventory')">
-                <div class="quick-link-left">
-                    <span class="quick-num">02</span>
-                    <div class="quick-info">
-                        <h4>Inventory</h4>
-                        <p>Entradas, despachos y ajustes</p>
+                    <div style="margin-top: 1rem;" class="form-group">
+                        <label class="form-label" for="dashboard-production-quantity">
+                            Cantidad producida
+                        </label>
+                        <input
+                            class="form-input"
+                            id="dashboard-production-quantity"
+                            name="quantity"
+                            type="number"
+                            min="1"
+                            step="1"
+                            placeholder="Ej. 50"
+                            required>
                     </div>
-                </div>
-                <span class="arrow-icon">→</span>
+
+                    <p
+                        id="dashboard-production-message"
+                        role="status"
+                        aria-live="polite"
+                        hidden
+                        style="margin-top: 1rem;">
+                    </p>
+
+                    <button
+                        id="dashboard-production-submit"
+                        class="btn-primary"
+                        type="submit"
+                        style="margin-top: 1rem;">
+                        Registrar producción
+                    </button>
+
+                </form>
+
             </div>
 
-            <!-- Actividad reciente -->
-            <h3 class="section-heading">Actividad reciente</h3>
-            <div class="white-card flex-between">
-                <div>
-                    <h4 style="font-size: 0.95rem;">Producción registrada</h4>
-                    <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 0.2rem;">Lote PR-1048 · Línea 02</p>
-                </div>
-                <span style="font-size: 0.82rem; color: var(--text-muted);">09:35</span>
-            </div>
         </section>
+
 
         <!-- ==========================================
              02. PANTALLA: USER MANAGEMENT
-        =========================================== -->
-        <section id="screen-users" class="screen">
-            <h1 class="page-title">User Management</h1>
-            <p class="page-subtitle">Consulta y gestiona los accesos de tu equipo.</p>
-
-            <input type="text" class="search-bar" placeholder="Buscar por nombre o correo">
-
-            <div class="tabs-row">
-                <span class="active-tab">Todos (26)</span>
-                <span>Activos 24</span>
-                <span>Inactivos 2</span>
-            </div>
-
-            <!-- Lista de Usuarios -->
-            <div class="white-card flex-between">
+             =========================================== -->
+        <section id="screen-users" class="screen management-section">
+            <div class="section-header flex-between">
                 <div>
-                    <h4 style="font-size: 1rem;">Carlos Méndez</h4>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">carlos.m@planta.co</p>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">Operador</p>
+                    <h2 class="page-title">User Management</h2>
+                    <p class="page-subtitle">Consulta y gestiona los accesos de tu equipo.</p>
                 </div>
-                <div style="text-align: right; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
-                    <span class="pill pill-green">Activo</span>
-                    <button class="btn-action-sm" style="background: #F5F2EB; color: var(--truffle-trouble);">Desactivar</button>
-                </div>
+
+                <button id="refresh-users-button" class="btn-action-sm" type="button">
+                    Refresh
+                </button>
             </div>
 
-            <div class="white-card flex-between">
-                <div>
-                    <h4 style="font-size: 1rem;">Ana López</h4>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">ana.l@planta.co</p>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">Supervisora</p>
-                </div>
-                <div style="text-align: right; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
-                    <span class="pill pill-green">Activo</span>
-                    <button class="btn-action-sm" style="background: #F5F2EB; color: var(--truffle-trouble);">Desactivar</button>
-                </div>
+            <input
+                type="text"
+                id="search-users-input"
+                class="search-bar"
+                placeholder="Buscar por nombre o usuario">
+
+            <div id="users-filter-tabs" class="tabs-row">
+                <button type="button" class="tab-btn active-tab" data-filter="all">Todos</button>
+                <button type="button" class="tab-btn" data-filter="active">Activos</button>
+                <button type="button" class="tab-btn" data-filter="inactive">Inactivos</button>
             </div>
 
-            <div class="white-card flex-between">
-                <div>
-                    <h4 style="font-size: 1rem;">Luis Torres</h4>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">luis.t@planta.co</p>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.35rem;">Operador</p>
-                </div>
-                <div style="text-align: right; display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-end;">
-                    <span class="pill pill-red">Inactivo</span>
-                    <button class="btn-action-sm" style="background: var(--status-green-bg); color: var(--status-green-text);">Activar</button>
-                </div>
+            <p id="users-message" class="message" role="status" aria-live="polite">
+                Loading users...
+            </p>
+
+            <div id="users-list" class="users-list">
+                <!-- Tarjetas generadas dinámicamente desde admin.js -->
             </div>
 
-            <!-- Crear usuario -->
-            <div class="oatmeal-card" style="margin-top: 1.5rem;">
-                <h3 style="font-size: 1.15rem; margin-bottom: 1rem;">Crear usuario</h3>
-                <label class="form-label">Nombre completo</label>
-                <input type="text" class="form-input" placeholder="Ej. Sofía Ramírez">
+            <div class="oatmeal-card create-user-card">
+                <p class="card-eyebrow">NEW ACCOUNT</p>
+                <h3 class="card-title">Create user</h3>
 
-                <label class="form-label">Correo electrónico</label>
-                <input type="email" class="form-input" placeholder="nombre@planta.co">
+                <form id="create-user-form">
+                    <div class="form-group">
+                        <label class="form-label" for="full-name">Full name</label>
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="fullName"
+                            class="form-input"
+                            maxlength="120"
+                            required>
+                    </div>
 
-                <div class="flex-between" style="margin-top: 0.5rem;">
-                    <span style="font-size: 0.82rem; color: var(--text-muted);">Rol inicial: Operador</span>
-                    <button class="btn-primary">+ Crear usuario</button>
-                </div>
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-input"
+                            minlength="3"
+                            maxlength="60"
+                            pattern="[a-zA-Z0-9._-]+"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-input"
+                            minlength="8"
+                            maxlength="128"
+                            autocomplete="new-password"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="role">Account role</label>
+                        <select id="role" name="role" class="form-input" required>
+                            <option value="worker" selected>Worker</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                    </div>
+
+                    <div class="form-footer flex-between">
+                        <button id="create-user-button" class="btn-primary" type="submit">
+                            Create account
+                        </button>
+                    </div>
+                </form>
+
+                <p id="create-user-message" class="message" role="status" aria-live="polite" hidden></p>
             </div>
         </section>
 
+
         <!-- ==========================================
-             03. PANTALLA: AUDIT LOGS
+            03. PANTALLA: AUDIT LOGS
         =========================================== -->
         <section id="screen-audit" class="screen">
-            <h1 class="page-title">Audit Logs</h1>
-            <p class="page-subtitle">Trazabilidad de cada acción en tu operación.</p>
 
+            <h1 class="page-title">Audit Logs</h1>
+            <p class="page-subtitle">
+                Trazabilidad de cada acción en tu operación.
+            </p>
+
+            <!-- Resumen -->
             <div class="oatmeal-card flex-between">
                 <div>
-                    <div class="hero-stat">128</div>
-                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.35rem;">Acciones registradas hoy</p>
+                    <div class="hero-stat" id="audit-today-count">—</div>
+                    <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.35rem;">
+                        Acciones registradas hoy
+                    </p>
                 </div>
-                <button class="btn-white">Exportar ↓</button>
+                <button class="btn-white" id="refresh-audit-button" type="button">
+                    Actualizar ↻
+                </button>
             </div>
 
+            <!-- Información de consulta -->
             <div class="white-card flex-between" style="padding: 0.85rem 1.25rem;">
-                <span style="font-weight: 600; font-size: 0.9rem;">26 nov 2026</span>
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Todos los módulos ▾</span>
+                <span style="font-weight: 600; font-size: 0.9rem;"
+                    id="audit-current-date">
+                    Cargando fecha...
+                </span>
+
+                <span style="font-size: 0.85rem; color: var(--text-muted);">
+                    Todos los módulos
+                </span>
             </div>
 
-            <h3 class="section-heading">Hoy · 26 de noviembre</h3>
+            <p id="audit-message"
+            role="status"
+            aria-live="polite"
+            hidden>
+            </p>
 
-            <div class="white-card" style="display: flex; gap: 1rem;">
-                <span style="color: var(--truffle-trouble); font-weight: 700; font-size: 0.85rem;">09:35</span>
-                <div>
-                    <h4 style="font-size: 0.95rem;">Producción registrada</h4>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">Ana López · Production records</p>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">Lote PR-1048 · 480 unidades</p>
+            <!-- Lista de eventos -->
+            <h3 class="section-heading">Actividad reciente</h3>
+
+            <div id="audit-events-list">
+                <div class="white-card">
+                    Cargando registros de auditoría...
                 </div>
             </div>
 
-            <div class="white-card" style="display: flex; gap: 1rem;">
-                <span style="color: var(--truffle-trouble); font-weight: 700; font-size: 0.85rem;">09:22</span>
-                <div>
-                    <h4 style="font-size: 0.95rem;">Usuario desactivado</h4>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">María García · User Management</p>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">Luis Torres · Acceso revocado</p>
+            <!-- Paginación -->
+            <div class="flex-between"
+                style="margin-top: 1rem; font-size: 0.85rem;">
+
+                <span id="audit-pagination-info"
+                    style="color: var(--text-muted);">
+                    Cargando...
+                </span>
+
+                <div style="display: flex; gap: 0.75rem;">
+                    <button class="btn-white"
+                            id="audit-previous-button"
+                            type="button"
+                            disabled>
+                        Anterior
+                    </button>
+
+                    <button class="btn-white"
+                            id="audit-next-button"
+                            type="button"
+                            disabled>
+                        Siguiente
+                    </button>
                 </div>
             </div>
 
-            <div class="white-card" style="display: flex; gap: 1rem;">
-                <span style="color: var(--truffle-trouble); font-weight: 700; font-size: 0.85rem;">09:10</span>
-                <div>
-                    <h4 style="font-size: 0.95rem;">Entrada de inventario</h4>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">Carlos Méndez · Inventory</p>
-                    <p style="font-size: 0.82rem; color: var(--text-muted);">ENT-0234 · +250 kg de harina</p>
-                </div>
-            </div>
-
-            <div class="flex-between" style="margin-top: 1rem; font-size: 0.85rem;">
-                <span style="color: var(--text-muted);">Mostrando 4 de 128 eventos</span>
-                <span style="color: var(--truffle-trouble); font-weight: 700; cursor: pointer;">Ver anteriores →</span>
-            </div>
         </section>
 
+
+ 
         <!-- ==========================================
-             04. PANTALLA: INVENTORY
+            04. PANTALLA: INVENTORY
         =========================================== -->
         <section id="screen-inventory" class="screen">
+
             <h1 class="page-title">Inventory</h1>
-            <p class="page-subtitle">Control de existencias y movimientos.</p>
+            <p class="page-subtitle">
+                Inventory Management.
+            </p>
 
-            <div class="oatmeal-card">
-                <div class="card-eyebrow">STOCK DISPONIBLE</div>
-                <div class="hero-stat">2.450 kg</div>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">12 materiales · Almacén principal</p>
-            </div>
-
-            <div class="alert-banner">2 materiales por debajo del mínimo</div>
-
-            <h3 class="section-heading">Movimientos</h3>
-
-            <div class="segmented-control">
-                <span class="active">Todos</span>
-                <span>Entradas</span>
-                <span>Despachos</span>
-                <span>Ajustes</span>
-            </div>
-
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.85rem;">Hoy · 26 nov 2026</p>
-
-            <div class="white-card flex-between">
-                <div style="display: flex; gap: 0.85rem; align-items: center;">
-                    <div style="background: var(--status-green-bg); color: var(--status-green-text); width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold;">↙</div>
-                    <div>
-                        <h4 style="font-size: 0.95rem;">Entrada</h4>
-                        <p style="font-size: 0.8rem; color: var(--text-muted);">ENT-0234 · 09:10</p>
-                        <p style="font-size: 0.8rem; color: var(--text-muted);">Harina de trigo</p>
-                    </div>
+            <!-- EXISTENCIAS ACTUALES -->
+            <div class="flex-between">
+                <div>
+                    <h3 class="section-heading">Existencias actuales</h3>
+                    <p class="page-subtitle">
+                        Cantidad disponible por tipo de tarima.
+                    </p>
                 </div>
-                <span style="color: var(--status-green-text); font-weight: 700; font-size: 0.9rem;">+250 kg</span>
+
+                <button
+                    id="refresh-inventory-button"
+                    class="btn-white"
+                    type="button">
+                    Actualizar
+                </button>
             </div>
 
-            <div class="white-card flex-between">
-                <div style="display: flex; gap: 0.85rem; align-items: center;">
-                    <div style="background: var(--status-red-bg); color: var(--truffle-trouble); width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold;">↗</div>
-                    <div>
-                        <h4 style="font-size: 0.95rem;">Despacho</h4>
-                        <p style="font-size: 0.8rem; color: var(--text-muted);">DES-0168 · 09:00</p>
-                        <p style="font-size: 0.8rem; color: var(--text-muted);">Empaques kraft</p>
-                    </div>
+            <div
+                id="inventory-stock-message"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <div id="inventory-stock-list">
+                <div class="white-card">
+                    Cargando existencias...
                 </div>
-                <span style="color: var(--truffle-trouble); font-weight: 700; font-size: 0.9rem;">-120 kg</span>
             </div>
-
-            <div class="white-card flex-between">
-                <div style="display: flex; gap: 0.85rem; align-items: center;">
-                    <div style="background: #F5F2EB; color: var(--blue-fantastic); width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: bold;">±</div>
-                    <div>
-                        <h4 style="font-size: 0.95rem;">Ajuste</h4>
-                        <p style="font-size: 0.8rem; color: var(--text-muted);">AJ-0087 · 08:56</p>
-                        <p style="font-size: 0.8rem; color: var(--text-muted);">Harina de trigo</p>
-                    </div>
+                        <!-- ==========================================
+                 CATÁLOGO DE ESTACAS DISPONIBLES
+            =========================================== -->
+            <div class="flex-between">
+                <div>
+                    <h3 class="section-heading">Estacas disponibles para venta</h3>
+                    <p class="page-subtitle">
+                        Consulta y vende estacas completas de 22 tarimas.
+                    </p>
                 </div>
-                <span style="color: var(--blue-fantastic); font-weight: 700; font-size: 0.9rem;">-5 kg</span>
+
+                <button
+                    id="refresh-loads-button"
+                    class="btn-white"
+                    type="button">
+                    Actualizar
+                </button>
             </div>
 
-            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 1rem;">Última sincronización: hoy, 09:41</p>
+            <div class="flex-between">
+                <div>
+                    <p class="page-subtitle">
+                        Estacas disponibles:
+                        <strong id="admin-sales-total">0</strong>
+                    </p>
+                </div>
+
+                <div>
+                    <p class="page-subtitle">
+                        Tipos disponibles:
+                        <strong id="admin-sales-product-count">0</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div
+                id="admin-sales-message"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <div id="admin-sales-catalog">
+                <div class="white-card">
+                    Cargando estacas disponibles...
+                </div>
+            </div>
+
+            <!-- CATÁLOGO DE TIPOS DE TARIMA -->
+            <div class="flex-between">
+                <h3 class="section-heading">Tipos de tarima</h3>
+
+                <button
+                    class="btn-white"
+                    id="open-pallet-form-button"
+                    type="button">
+                    + Nueva tarima
+                </button>
+            </div>
+
+            <div id="pallet-types-message"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+            <div id="pallet-types-list">
+                <div class="white-card">
+                    Cargando catálogo de tarimas...
+                </div>
+            </div>
+
+            <!-- FORMULARIO DE NUEVA TARIMA -->
+            <dialog id="pallet-form-dialog">
+
+                <div class="white-card">
+
+                    <div class="flex-between">
+                        <h3 class="section-heading">
+                            Crear tipo de tarima
+                        </h3>
+
+                        <button
+                            id="close-pallet-form-button"
+                            type="button"
+                            class="btn-white"
+                            aria-label="Cerrar formulario">
+                            ✕
+                        </button>
+                    </div>
+
+                    <form id="create-pallet-form">
+
+                        <div>
+                            <label for="pallet-code">
+                                Código
+                            </label>
+
+                            <input
+                                id="pallet-code"
+                                name="code"
+                                type="text"
+                                maxlength="30"
+                                placeholder="Ej. TAR-001"
+                                required>
+                        </div>
+
+                        <div>
+                            <label for="pallet-name">
+                                Nombre
+                            </label>
+
+                            <input
+                                id="pallet-name"
+                                name="name"
+                                type="text"
+                                maxlength="100"
+                                placeholder="Ej. Tarima tipo 1"
+                                required>
+                        </div>
+
+                        <p id="pallet-form-message"
+                        role="alert"
+                        aria-live="polite"
+                        hidden>
+                        </p>
+
+                        <div class="flex-between">
+                            <button
+                                id="cancel-pallet-form-button"
+                                class="btn-white"
+                                type="button">
+                                Cancelar
+                            </button>
+
+                            <button
+                                id="save-pallet-button"
+                                class="btn-white"
+                                type="submit">
+                                Crear tarima
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </dialog>
+
         </section>
 
+        
         <!-- ==========================================
-             05. PANTALLA: PRODUCTION RECORDS
+            05. PANTALLA: PRODUCTION RECORDS
         =========================================== -->
         <section id="screen-production" class="screen">
+
             <h1 class="page-title">Production records</h1>
-            <p class="page-subtitle">Consulta la producción registrada por lote.</p>
+            <p class="page-subtitle">
+                Consulta la producción registrada por trabajador.
+            </p>
 
             <div class="oatmeal-card">
-                <div class="card-eyebrow">PRODUCCIÓN DE HOY</div>
-                <div class="hero-stat">1.248 <span>unidades</span></div>
-                <div class="flex-between" style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">
-                    <span>3 lotes registrados</span>
-                    <span>Turno mañana</span>
+                <div class="card-eyebrow">REGISTROS DE PRODUCCIÓN</div>
+                <div class="hero-stat" id="production-total">--</div>
+                <div class="flex-between"
+                    style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-muted);">
+                    <span>Total de registros</span>
+                    <span id="production-page-info">Página 1</span>
                 </div>
-            </div>
-
-            <div class="white-card flex-between" style="padding: 0.85rem 1.25rem;">
-                <span style="font-weight: 600; font-size: 0.9rem;">26 nov 2026</span>
-                <span style="font-size: 0.85rem; color: var(--text-muted);">Todas las líneas ▾</span>
             </div>
 
             <h3 class="section-heading">
-                Lotes registrados
-                <span class="count">3 resultados</span>
+                Historial de producción
+                <span class="count" id="production-count">Cargando...</span>
             </h3>
 
-            <div class="white-card">
-                <div class="flex-between" style="margin-bottom: 0.35rem;">
-                    <span style="color: var(--truffle-trouble); font-weight: 700; font-size: 0.85rem;">PR-1048</span>
-                    <span style="font-weight: 700; font-size: 0.95rem;">480 uds.</span>
-                </div>
-                <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Pan integral · 500 g</h4>
-                <div class="flex-between">
-                    <div style="font-size: 0.8rem; color: var(--text-muted);">
-                        <p>Línea 02 · Ana López</p>
-                        <p>Registrado a las 09:35</p>
-                    </div>
-                    <span class="pill pill-green">Registrado</span>
-                </div>
+            <div id="production-records-message"
+                role="status"
+                aria-live="polite"
+                hidden>
             </div>
 
-            <div class="white-card">
-                <div class="flex-between" style="margin-bottom: 0.35rem;">
-                    <span style="color: var(--truffle-trouble); font-weight: 700; font-size: 0.85rem;">PR-1047</span>
-                    <span style="font-weight: 700; font-size: 0.95rem;">432 uds.</span>
-                </div>
-                <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Pan blanco · 500 g</h4>
-                <div class="flex-between">
-                    <div style="font-size: 0.8rem; color: var(--text-muted);">
-                        <p>Línea 01 · Carlos Méndez</p>
-                        <p>Registrado a las 09:20</p>
-                    </div>
-                    <span class="pill pill-green">Registrado</span>
-                </div>
+            <div id="production-records-list">
+                <div class="white-card">Cargando registros...</div>
             </div>
 
-            <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 1rem;">Todos los lotes del día están registrados.</p>
+            <div class="flex-between" style="margin-top: 1rem;">
+                <button id="production-previous-button"
+                        class="btn-white"
+                        type="button"
+                        disabled>
+                    Anterior
+                </button>
+
+                <button id="production-next-button"
+                        class="btn-white"
+                        type="button"
+                        disabled>
+                    Siguiente
+                </button>
+            </div>
+
         </section>
-    </div>
+
 
     <!-- ==========================================
          NAVIGATION MAP INFERIOR (5 MÓDULOS)
     =========================================== -->
     <nav class="bottom-nav" aria-label="Navegación principal">
-        <button class="nav-item active" data-target="screen-dashboard" onclick="navigateTo('screen-dashboard')">
+        <button class="nav-item active" data-target="screen-dashboard">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
             <span>Inicio</span>
         </button>
 
-        <button class="nav-item" data-target="screen-users" onclick="navigateTo('screen-users')">
+        <button class="nav-item" data-target="screen-users">
             <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             <span>Usuarios</span>
         </button>
 
-        <button class="nav-item" data-target="screen-audit" onclick="navigateTo('screen-audit')">
+        <button class="nav-item" data-target="screen-audit">
             <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>
             <span>Auditoría</span>
         </button>
 
-        <button class="nav-item" data-target="screen-inventory" onclick="navigateTo('screen-inventory')">
+        <button class="nav-item" data-target="screen-inventory">
             <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
             <span>Inventario</span>
         </button>
 
-        <button class="nav-item" data-target="screen-production" onclick="navigateTo('screen-production')">
+        <button class="nav-item" data-target="screen-production">
             <svg viewBox="0 0 24 24"><path d="M2 20h20"/><path d="M4 20V10l6 4v-4l6 4V4h4v16"/></svg>
             <span>Producción</span>
         </button>
     </nav>
 
-    <script src="./js/admin/navigation.js"></script>
-</body>
+    <script src="./js/shared/navigation.js"></script>
     <script src="./js/dashboard.js" defer></script>
     <script src="./js/admin/admin.js" defer></script>
+    <script src="./js/admin/auditLogs.js"></script>
+    <script src="./js/admin/inventory.js"></script>
+    <script src="./js/admin/productionRecords.js"></script>
+</body>
 </html>

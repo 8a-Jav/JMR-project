@@ -8,6 +8,8 @@ const {sessionStore, sessionPool} = require('./src/config/sessionStore');
 const authRouthes = require('./src/routes/authRoutes');
 const adminRoutes = require('./src/routes/adminRoutes');
 const healthRoutes = require('./src/routes/healthRoutes');
+const inventoryRoutes = require('./src/routes/inventoryRoutes');
+const productionRoutes = require('./src/routes/productionRoutes');
 
 
 if(!process.env.SESSION_SECRET){
@@ -43,6 +45,8 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRouthes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/inventory', inventoryRoutes);
+app.use('/api/production', productionRoutes);
 
 async function startServer() {
   try {

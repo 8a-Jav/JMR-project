@@ -4,34 +4,251 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Worker panel</title>
-    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="./css/worker.css">
 </head>
 <body data-required-role="worker">
-    <main class="dashboard-container">
-        <header class="dashboard-header">
-            <div>
-                <p class="eyebrow">TARIMA CONTROL</p>
-                <h1>Worker Panel</h1>
-                <p>Welcome to the system</p>
+    <section id="section-registro" class="screen active" data-section="registro">
+        <div class="app-shell">
+        <header class="hero">
+          <div class="hero-inner">
+            <div class="topbar">
+              <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" />
+                    <path d="M12 22V12M12 12L20 7M12 12L4 7" />
+                  </svg>
+                </div>
+                <span class="brand-title">Línea de trabajadores</span>
+              </div>
+              <span class="step-badge">01 / REGISTRO</span>
+              <button id="logout-button" type="button" class="logout-button">Logout</button>
             </div>
-            <span class="role-badge">Worker</span>
+
+            <h1>Registrar producción</h1>
+            <p>Elige un producto e indica cuántas unidades produjiste.</p>
+          </div>
         </header>
 
-        <section class="user-card" aria-labelledby="user-heading">
-            <div class="avatar" aria-hidden="true">A</div>
-            <div class="user-details">
-                <h2 id="user-heading"> Your session</h2>
-                <p><strong>Name</strong><span id="user-full-name">Loading..</span></p>
-                <p><strong>Username</strong><span id="user-username">Loading..</span></p>
-                <p><strong>Rol</strong><span id="user-role">Loading..</span></p>
+        <main class="main-content">
+          <form id="production-form" class="form-grid">
+            <section class="card card--light" aria-labelledby="label-producto">
+              <label id="label-producto" class="field-label" for="producto">Producto</label>
+              <div class="select-wrap">
+                <select id="producto" class="select-control" required>
+                    <option value="" selected disabled>Selecciona un producto</option>
+                </select>
+                <svg class="select-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </div>
+            </section>
+
+            <section class="card card--sand" aria-labelledby="title-cantidad">
+              <div class="card-header">
+                <h2 id="title-cantidad" class="card-title">Cantidad</h2>
+                <span class="unit-chip">UNIDADES</span>
+              </div>
+
+              <div class="stepper">
+                <button type="button" id="btn-minus" class="stepper-btn stepper-btn--minus" aria-label="Restar unidad">−</button>
+                <div class="stepper-readout">
+                  <span id="qty-value" class="stepper-value">1</span>
+                  <span class="stepper-unit">unidades</span>
+                </div>
+                <button type="button" id="btn-plus" class="stepper-btn stepper-btn--plus" aria-label="Sumar unidad">+</button>
+              </div>
+
+              <div class="divider"></div>
+
+              <span class="quick-label">Cantidades rápidas</span>
+              <div class="quick-grid">
+                <button type="button" class="quick-btn" data-qty="12">12</button>
+                <button type="button" class="quick-btn" data-qty="24">24</button>
+                <button type="button" class="quick-btn" data-qty="48">48</button>
+              </div>
+            </section>
+          </form>
+        </main>
+
+        <aside class="action-dock" aria-label="Resumen y envío">
+          <div class="action-dock-inner">
+            <div class="summary-row">
+              <div>
+                <div class="summary-kicker">Producto elegido</div>
+                <div id="summary-product" class="summary-product">Selecciona un producto</div>
+              </div>
+              <div class="summary-qty"><strong id="summary-qty">1</strong> uds.</div>
             </div>
 
-        </section>
+            <button type="submit" form="production-form" class="submit-btn">
+              <span>Registrar producción</span>
+              <span aria-hidden="true">→</span>
+            </button>
 
-        <p id="dashboard-message" class="message" role="status" aria-live="polite" hidden></p>
+            <p id="helper-text" class="helper-text">Completa los dos campos para registrar.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
 
-        <button id="logout-button" class="logout-button" type="button">Logout</button>
-    </main>
+    <section id="section-auditoria" class="screen" data-section="auditoria">
+        <div class="app-shell">
+        <header class="hero">
+          <div class="hero-inner">
+            <div class="topbar">
+              <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" />
+                    <path d="M12 22V12M12 12L20 7M12 12L4 7" />
+                  </svg>
+                </div>
+                <span class="brand-title">Línea de trabajadores</span>
+              </div>
+              <span class="step-badge">02 / AUDITORÍA</span>
+              <button type="button" class="logout-button">Logout</button>
+            </div>
+
+            <h1>Mi producción</h1>
+            <p>Consulta los registros de producción que has realizado.</p>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <section class="audit-summary" aria-label="Actividad del turno">
+            <div>
+              <div class="audit-kicker">Actividad del turno</div>
+              <div class="audit-count-row">
+                <strong id="audit-count" class="audit-count">0</strong>
+                <span class="audit-label">registros de producción</span>
+              </div>
+            </div>
+            <div class="audit-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="8" y1="13" x2="16" y2="13" />
+                <line x1="8" y1="17" x2="16" y2="17" />
+              </svg>
+            </div>
+          </section>
+
+          <section class="audit-feed" aria-labelledby="audit-date-heading">
+            <div class="feed-header">
+              <h2 id="audit-date-heading" class="feed-date">26 nov 2026</h2>
+              <span class="feed-sort">Más recientes primero</span>
+            </div>
+
+            <ul id="audit-list" class="audit-list" aria-live="polite">
+            </ul>
+          </section>
+        </main>
+      </div>
+    </section>
+
+    <section id="section-para-vender" class="screen" data-section="para-vender">
+        <div class="app-shell">
+        <header class="hero">
+          <div class="hero-inner">
+            <div class="topbar">
+              <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" />
+                    <path d="M12 22V12M12 12L20 7M12 12L4 7" />
+                  </svg>
+                </div>
+                <span class="brand-title">Línea de trabajadores</span>
+              </div>
+              <span class="step-badge">03 / VENTA</span>
+              <button type="button" class="logout-button">Logout</button>
+            </div>
+
+            <h1>Listos para vender</h1>
+            <p>Consulta el total y las unidades por producto.</p>
+          </div>
+        </header>
+        <main class="main-content">
+
+            <section class="stock-total-card" aria-label="Total de estacas disponibles">
+                <div class="stock-total-header">
+                    <span class="stock-total-label">Total de estacas disponibles</span>
+                </div>
+
+                <div class="stock-total-value-row">
+                    <strong id="sales-total" class="stock-total-value">0</strong>
+                    <span class="stock-total-unit">estacas</span>
+                </div>
+            </section>
+
+            <section class="availability-section" aria-labelledby="availability-heading">
+                <div class="availability-header">
+                    <h2 id="availability-heading" class="availability-title">
+                        Catálogo de estacas
+                    </h2>
+
+                    <span id="sales-product-count" class="availability-meta">
+                        0 tipos disponibles
+                    </span>
+                </div>
+
+                <div id="sales-message" role="status" aria-live="polite"></div>
+
+                <div class="availability-table-wrap">
+                    <table class="availability-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Tipo de tarima</th>
+                                <th scope="col">Estacas disponibles</th>
+                                <th scope="col">Cantidad a vender</th>
+                                <th scope="col">Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sales-table-body">
+                            <tr>
+                                <td colspan="4">Cargando disponibilidad...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-target="section-registro" aria-current="page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          <polyline points="15 3 21 3 21 9" />
+          <line x1="10" y1="14" x2="21" y2="3" />
+        </svg>
+        <span>Registro</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="section-auditoria">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="16" y2="17" />
+        </svg>
+        <span>Auditoría</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="section-para-vender">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span>Para vender</span>
+      </button>
+    </nav>
 </body>
-<script src="./js/dashboard.js" defer></script>
+<script src="./js/worker.js" defer></script>
+<script src="./js/shared/navigation.js"></script>
 </html>
