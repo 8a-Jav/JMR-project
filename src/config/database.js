@@ -17,9 +17,7 @@ async function testConnection() {
         const rows = await connection.query(
             'SELECT VERSION() AS version, DATABASE() as database_name'
         );
-        console.log('Conexion a MariaDB exitosa');
-        console.log('Servidor:', rows[0].version);
-        console.log('Base de datos:', rows[0].database_name);
+        return rows[0];
     } catch (error) {
         console.error('No se pudo conectar a MariaDB:', error.message);
         throw error;

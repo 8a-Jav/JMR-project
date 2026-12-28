@@ -19,3 +19,5 @@ Thumbs.db
 
 # Archivos de cobertura de pruebas
 coverage/
+
+.http
